@@ -1,4 +1,4 @@
-Trento Informer (Trento Orienta) delivers information (events, notifications) related to city of Trento and allows user to personalize their's choice of interested events/sources. The information is obtained from city council service providers in the following categories.
+Trento Informer (Trento Orienta) delivers information (events, notifications) related to city of Trento and allows user to personalize their's choice of interested events/sources. The information is obtained from Trento city council using exposed APIs for fetching information in following categories.
 
 * Notifications from Comune of Trento.
 * Notifications about found objects(cell phones, wallets, documents etc).
