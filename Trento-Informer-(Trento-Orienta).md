@@ -31,8 +31,8 @@ Trento Informer (Trento Orienta) building block exposes a set of APIs for fetchi
 REST API
 --------
 
-Read event with Id 
-----------------
+Read event
+----------
 
 Allows user to fetch an event information providing the event id. The output response can be fetch in JSON/XML format specifying the corresponding 'content-type' header.
 
