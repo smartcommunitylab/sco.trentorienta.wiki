@@ -45,6 +45,7 @@ Allows user to fetch an event information providing the event id. The output res
 ```
   GET /api/event HTTPS/1.1
   Host: tn.smartcommunitylab.it
+  ContextPath: trentorienta
 ```
 
 **Response**
@@ -58,7 +59,7 @@ Content-type: application/json | application/xml
   https://tn.smartcommunitylab.it/trentorienta/api/event?id=avvisi_1126997
 ```
 
-** Sample response **
+**Sample response**
 ```
 {
   "id": "avvisi_1126997",
@@ -93,7 +94,6 @@ Allows user to search events providing the search parameters. The output respons
 
 **Parameters**
 ```
-+ id (request param) : determines the id of event. [mandatory | STRING]. 
 + start (request param) : Page number. 
 + size (request param): Specify the number of events to display in page.
 + source[] (request param): String array source for e.g. (Avvisi del Comune di Trento,Eventi del Comune di Trento).
@@ -109,6 +109,7 @@ Allows user to search events providing the search parameters. The output respons
 ```
   GET /api/events HTTPS/1.1
   Host: tn.smartcommunitylab.it
+  ContextPath: trentorienta
 ```
 
 **Response**
@@ -127,7 +128,7 @@ Without search options
   http://localhost:8080/trentorienta/api/events
 ```
 
-** Sample response **
+**Sample response**
 ```
 {
     "content": [
@@ -188,5 +189,266 @@ Without search options
     "sort": null,
     "numberOfElements": 2,
     "first": true
+}
+```
+
+Get event sources
+-----------------
+
+Allows user to fetch event source categories list. The output response can be fetch in JSON/XML format specifying the corresponding 'content-type' header.
+
+**Parameters**
++ start (request param) : Page number. 
++ size (request param): Specify the number of events to display in page.
+
+**Request**
+```
+  GET /api/sources HTTPS/1.1
+  Host: tn.smartcommunitylab.it
+  ContextPath: trentorienta
+```
+
+**Response**
+```
+Content-type: application/json | application/xml
+```
+
+**Sample Usage**
+
+```
+  https://tn.smartcommunitylab.it/trentorienta/api/sources
+```
+
+**Sample response**
+```
+{
+    "Avvisi del Comune di Trento": 322,
+    "Eventi del Comune di Trento": 62,
+    "Avvisi oggetti rinvenuti": 25,
+    "Video di TrentoInforma": 101
+}
+```
+
+Get event themes
+----------------
+
+Allows user to fetch event themes categories list. The output response can be fetch in JSON/XML format specifying the corresponding 'content-type' header.
+
+**Parameters**
++ start (request param) : Page number. 
++ size (request param): Specify the number of themes to display in page.
+
+**Request**
+```
+  GET /api/sources HTTPS/1.1
+  Host: tn.smartcommunitylab.it
+  ContextPath: trentorienta
+```
+
+**Response**
+```
+Content-type: application/json | application/xml
+```
+
+**Sample Usage**
+
+```
+  https://tn.smartcommunitylab.it/trentorienta/api/themes
+```
+
+**Sample response**
+```
+{
+    "Economia e diritto": 1,
+    "Mobilità alternativa": 6,
+    "Statistica e censimenti": 4,
+    "Formazione": 2,
+    "Istruzione": 3,
+    "Giovani": 10,
+    "Lavori pubblici": 32,
+    "Sport": 11,
+    "Organi istituzionali (comprese commissioni e comitati)": 1,
+    "Occupazione e lavoro": 2,
+    "Famiglia e minori": 5,
+    "Sicurezza": 6,
+    "Turismo": 12,
+    "Iniziative varie": 2,
+    "Rifiuti ed igiene urbana": 6,
+    "Comunicazione istituzionale": 47,
+    "Decentramento amministrativo e partecipazione": 9,
+    "Mostre": 18,
+    "Urbanistica": 1,
+    "Fotografia, pittura, scultura, disegno e fumetti": 3,
+    "Spettacoli": 8,
+    "Mobilità e traffico urbano": 14,
+    "Feste, mercati e fiere": 29,
+    "Accesso agli atti e trasparenza": 5,
+    "Associazioni e volontariato": 5,
+    "Biblioteche": 7,
+    "Musica, teatro e danza": 3,
+    "Bilanci e gestione contabile": 1,
+    "Concorsi e gare": 2,
+    "Toponomastica e numerazione civica": 1,
+    "Sale, spazi e attrezzature comunali": 1,
+    "Pubblici esercizi": 1,
+    "Anziani": 3,
+    "Parchi, giardini, verde e animali": 10,
+    "Nidi d'infanzia": 7,
+    "Strutture comunali": 5,
+    "Riconoscimenti": 2,
+    "Prezzi": 1,
+    "Avvisi": 145,
+    "Informatica, matematica e telecomunicazioni": 2,
+    "Casa ed edilizia": 6,
+    "Concessioni ed autorizzazioni": 3,
+    "Servizio mensa": 1,
+    "Diversamente abili": 1,
+    "Polizia": 10,
+    "Energia": 1,
+    "Funzionamento interno": 2,
+    "Qualità": 3,
+    "Orario e chiusura degli uffici": 1,
+    "Piani e programmi": 5,
+    "Cinema": 1,
+    "Agricoltura": 2,
+    "Anagrafe": 1,
+    "Tasse, imposte e tariffe": 1,
+    "Commercio fisso e ambulante": 2,
+    "Contributi": 1,
+    "Beni comuni": 1,
+    "Letteratura, poesia e intrattenimento": 10,
+    "Incontri, convegni e conferenze": 5,
+    "Attività culturali e ricreative": 13,
+    "Acquisti e vendite di immobili": 2,
+    "Acqua, aria, suolo e sottosuolo": 1,
+    "Servizi funerari e cimiteriali": 3,
+    "Stato civile": 1
+}
+```
+
+Get event tags
+--------------
+
+Allows user to fetch event tags categories list. The output response can be fetch in JSON/XML format specifying the corresponding 'content-type' header.
+
+**Parameters**
++ start (request param) : Page number. 
++ size (request param): Specify the number of events to display in page.
+
+**Request**
+```
+  GET /api/sources HTTPS/1.1
+  Host: tn.smartcommunitylab.it
+  ContextPath: trentorienta
+```
+
+**Response**
+```
+Content-type: application/json | application/xml
+```
+
+**Sample Usage**
+
+```
+  https://tn.smartcommunitylab.it/trentorienta/api/tags
+```
+
+**Sample response**
+```
+{
+    "Economia e diritto": 1,
+    "Mobilità alternativa": 5,
+    "Statistica e censimenti": 4,
+    "Intrattenimento - tempo libero": 29,
+    "Formazione": 2,
+    "Istruzione": 3,
+    "Giovani": 10,
+    "Classica": 1,
+    "Lavori pubblici": 32,
+    "Musica-teatro-e-danza": 2,
+    "Sport": 11,
+    "Argomenti": 33,
+    "Politica": 1,
+    "Organi istituzionali (comprese commissioni e comitati)": 1,
+    "Occupazione e lavoro": 2,
+    "Famiglia e minori": 5,
+    "Turismo": 12,
+    "Sicurezza": 6,
+    "Rifiuti ed igiene urbana": 4,
+    "Comunicazione istituzionale": 46,
+    "Decentramento amministrativo e partecipazione": 9,
+    "Arte": 18,
+    "Organizzazione-del-comune": 1,
+    "Urbanistica": 1,
+    "Fotografia, pittura, scultura, disegno e fumetti": 1,
+    "Mobilità e traffico urbano": 14,
+    "Istruzione-cultura-sport-e-tempo-libero": 6,
+    "Diversamente-abili": 1,
+    "Accesso agli atti e trasparenza": 5,
+    "Parchi-giardini-verde-e-animali": 2,
+    "Scienze sociali": 6,
+    "Associazioni e volontariato": 4,
+    "Biblioteche": 7,
+    "Musica, teatro e danza": 1,
+    "Bilanci e gestione contabile": 1,
+    "Affari-amministrativi-e-legali": 1,
+    "Concorsi e gare": 2,
+    "Toponomastica e numerazione civica": 1,
+    "Sale, spazi e attrezzature comunali": 1,
+    "Mobilita-alternativa": 1,
+    "Pubblici esercizi": 1,
+    "Anziani": 3,
+    "Nidi d'infanzia": 7,
+    "Parchi, giardini, verde e animali": 8,
+    "Piani-e-programmi": 1,
+    "Strutture comunali": 5,
+    "Comunicazione-istituzionale": 1,
+    "Programmazione-e-contabilita": 1,
+    "Riconoscimenti": 2,
+    "Prezzi": 1,
+    "Avvisi": 77,
+    "Informatica, matematica e telecomunicazioni": 2,
+    "Ambiente-territorio-casa-e-mobilita": 5,
+    "Casa ed edilizia": 6,
+    "Ambiente e territorio": 1,
+    "Concessioni ed autorizzazioni": 3,
+    "Hobbistica": 2,
+    "Servizio mensa": 1,
+    "Polizia": 10,
+    "Matematica, fisica e scienze naturali": 1,
+    "Risorse-Umane": 6,
+    "Energia": 1,
+    "Qualità": 3,
+    "Funzionamento interno": 2,
+    "Comune": 33,
+    "Storia, filosofia, religione": 6,
+    "Fotografia-pittura-scultura-disegno-e-fumetti": 2,
+    "Rifiuti-ed-igiene-urbana": 2,
+    "Orario e chiusura degli uffici": 1,
+    "Teatro": 3,
+    "Letteratura-poesia-e-intrattenimento": 1,
+    "Fotografia": 9,
+    "Sanita-e-servizi-sociali": 5,
+    "Scienza e tecnologie": 3,
+    "Piani e programmi": 4,
+    "Medicina, salute e benessere": 2,
+    "Cinema": 1,
+    "Agricoltura": 2,
+    "Anagrafe": 1,
+    "Nei-panni-del-cittadino": 33,
+    "Tasse, imposte e tariffe": 1,
+    "Commercio fisso e ambulante": 2,
+    "Contributi": 1,
+    "Beni comuni": 1,
+    "Associazioni-e-volontariato": 1,
+    "Letteratura, poesia e intrattenimento": 9,
+    "Attivita-culturali-e-ricreative": 6,
+    "Attivita-economiche": 8,
+    "Musica": 5,
+    "Acquisti e vendite di immobili": 2,
+    "Attività culturali e ricreative": 7,
+    "Acqua, aria, suolo e sottosuolo": 1,
+    "Servizi funerari e cimiteriali": 3,
+    "Stato civile": 1
 }
 ```
